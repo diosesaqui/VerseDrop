@@ -1,0 +1,6 @@
+// Shared settings. Secrets live in Secrets.xcconfig, which is not committed.
+// Locally: copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in.
+// Xcode Cloud: ci_scripts/ci_post_clone.sh writes it from environment variables.
+POSTHOG_API_KEY =
+VERSE_DROP_API_URL =
+#include? "Secrets.xcconfig"
