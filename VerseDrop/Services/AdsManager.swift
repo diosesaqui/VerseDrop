@@ -86,9 +86,9 @@ final class AdsManager: NSObject {
 
     // SDK: verify on build
     private func gatherConsent() async {
-        let parameters = RequestParameters()
+        let parameters = UMPRequestParameters()
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            ConsentInformation.shared.requestConsentInfoUpdate(with: parameters) { error in
+            UMPConsentInformation.sharedInstance.requestConsentInfoUpdate(with: parameters) { error in
                 #if DEBUG
                 if let error { print("[ads] consent info update failed: \(error)") }
                 #endif
@@ -97,7 +97,7 @@ final class AdsManager: NSObject {
         }
         let presenter = TopViewController.find()
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            ConsentForm.loadAndPresentIfRequired(from: presenter) { error in
+            UMPConsentForm.loadAndPresentIfRequired(from: presenter) { error in
                 #if DEBUG
                 if let error { print("[ads] consent form failed: \(error)") }
                 #endif
@@ -108,7 +108,7 @@ final class AdsManager: NSObject {
 
     // SDK: verify on build
     private func canRequestAds() -> Bool {
-        ConsentInformation.shared.canRequestAds
+        UMPConsentInformation.sharedInstance.canRequestAds
     }
 
     // SDK: verify on build
